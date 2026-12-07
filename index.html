@@ -4,102 +4,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وين نروح؟</title>
+<title>وين نروح؟ | اكتشف العراق</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f4f7f6;color:#18332e}
-header{background:#087f68;color:white;padding:28px 18px;border-radius:0 0 25px 25px}
-header h1{margin:0 0 10px;font-size:30px}
-header p{margin:0}
-main{padding:18px}
-input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px;background:white}
-h2{font-size:21px}
-.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.category{background:white;padding:17px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #ddd}
-.category span{font-size:30px;display:block;margin-bottom:8px}
-.places{display:grid;gap:13px}
-.place{background:white;padding:17px;border-radius:15px;box-shadow:0 2px 8px #ddd}
-.place h3{margin:0 0 8px}
-.place p{color:#65756f}
-.place small{color:#087f68}
-footer{text-align:center;padding:25px;color:#65756f}
+body{margin:0;font-family:Arial;background:#f3f7f5;color:#18332e}
+header{background:#087f68;color:white;text-align:center;padding:30px 15px}
+header h1{font-size:34px;margin:5px}
+header p{font-size:17px}
+nav{background:#fff;padding:14px;text-align:center;box-shadow:0 2px 8px #ddd}
+nav a{color:#087f68;text-decoration:none;margin:10px;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:18px}
+h2{color:#087f68}
+.search{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;font-size:16px;margin:10px 0}
+select{width:100%;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px;background:white}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px;margin-top:20px}
+.place{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #ddd}
+.place img{width:100%;height:165px;object-fit:cover}
+.place div{padding:14px}
+.place h3{color:#087f68;margin:5px 0}
+.place p{line-height:1.7}
+.place small{color:#777}
+footer{background:#087f68;color:white;text-align:center;padding:25px;margin-top:35px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>📍 وين نروح؟</h1>
-<p>اكتشف أجمل الأماكن الترفيهية في العراق</p>
+<h1>🇮🇶 وين نروح؟</h1>
+<p>اكتشف أجمل الأماكن السياحية والترفيهية في العراق</p>
 </header>
 
-<main>
-<h2>وين تحب تروح اليوم؟</h2>
-<input id="search" placeholder="🔍 ابحث عن مكان أو محافظة...">
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#places">الأماكن السياحية</a>
+</nav>
 
-<h2>الأقسام</h2>
-<div class="categories">
-<div class="category"><span>🌳</span>الحدائق</div>
-<div class="category"><span>🏞️</span>الشلالات</div>
-<div class="category"><span>🎡</span>المتنزهات</div>
-<div class="category"><span>🍽️</span>المطاعم</div>
-<div class="category"><span>🏕️</span>الرحلات</div>
-<div class="category"><span>🌊</span>الأنهار والبحيرات</div>
-</div>
+<div class="container" id="home">
+<h2>اكتشف وجهتك القادمة 🌍</h2>
+<input class="search" id="search" placeholder="ابحث عن مكان سياحي..." oninput="filterPlaces()">
 
-<h2>أماكن مقترحة في العراق 🇮🇶</h2>
-<select id="city">
-<option value="">كل المحافظات</option>
+<select id="city" onchange="filterPlaces()">
+<option value="الكل">جميع المحافظات</option>
 <option>بغداد</option>
+<option>الأنبار</option>
 <option>أربيل</option>
 <option>البصرة</option>
+<option>نينوى</option>
 <option>دهوك</option>
 <option>السليمانية</option>
+<option>كربلاء</option>
+<option>النجف</option>
+<option>بابل</option>
+<option>ديالى</option>
+<option>واسط</option>
+<option>ميسان</option>
 <option>ذي قار</option>
+<option>المثنى</option>
+<option>القادسية</option>
+<option>صلاح الدين</option>
+<option>كركوك</option>
 </select>
 
-<div class="places" id="places">
+<h2 id="places">🌴 الأماكن السياحية في العراق</h2>
+
+<div class="places" id="placesList">
+
+<div class="place" data-city="الأنبار">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600" alt="بحيرة">
+<div><h3>🌊 بحيرة الحبانية</h3><p>مكان جميل للاستمتاع بالطبيعة والمياه.</p><small>الأنبار - الحبانية</small></div>
+</div>
+
 <div class="place" data-city="بغداد">
-<h3>🌳 متنزه الزوراء</h3>
-<p>بغداد - مكان للتنزه والاستمتاع بالطبيعة</p>
-<small>بغداد</small>
+<img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=600" alt="مدينة">
+<div><h3>🌆 بغداد</h3><p>اكتشف شوارع بغداد وأماكنها الترفيهية.</p><small>بغداد</small></div>
 </div>
+
 <div class="place" data-city="أربيل">
-<h3>🏞️ شلال كلي علي بك</h3>
-<p>أربيل - طبيعة وشلالات جميلة</p>
-<small>أربيل</small>
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600" alt="جبال">
+<div><h3>🏔️ جبال كردستان</h3><p>مناظر طبيعية وجبال رائعة.</p><small>أربيل</small></div>
 </div>
-<div class="place" data-city="ذي قار">
-<h3>🌊 أهوار العراق</h3>
-<p>ذي قار - طبيعة ومياه ومناظر مميزة</p>
-<small>ذي قار</small>
-</div>
+
 <div class="place" data-city="البصرة">
-<h3>🌴 شط العرب</h3>
-<p>البصرة - مناظر النهر والكورنيش</p>
-<small>البصرة</small>
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600" alt="بحر">
+<div><h3>🌊 شط العرب</h3><p>استمتع بالمناظر الجميلة والمياه.</p><small>البصرة</small></div>
+</div>
+
+<div class="place" data-city="نينوى">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600" alt="طبيعة">
+<div><h3>🌿 الموصل</h3><p>اكتشف المعالم التاريخية والطبيعة.</p><small>نينوى</small></div>
+</div>
+
+<div class="place" data-city="دهوك">
+<img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=600" alt="طبيعة">
+<div><h3>🌳 طبيعة دهوك</h3><p>أماكن طبيعية وجبال خضراء.</p><small>دهوك</small></div>
+</div>
+
+<div class="place" data-city="كربلاء">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600" alt="مناظر طبيعية">
+<div><h3>🌴 كربلاء</h3><p>اكتشف المعالم السياحية في المحافظة.</p><small>كربلاء</small></div>
+</div>
+
+<div class="place" data-city="السليمانية">
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600" alt="مناظر طبيعية">
+<div><h3>🏞️ طبيعة السليمانية</h3><p>مناظر طبيعية ومناطق جبلية.</p><small>السليمانية</small></div>
+</div>
+
 </div>
 </div>
-</main>
 
 <footer>
-وين نروح؟ ❤️ دليلك السياحي في العراق
+<h3>🇮🇶 وين نروح؟</h3>
+<p>دليلك لاكتشاف أجمل الأماكن في العراق</p>
+<p>© جميع الحقوق محفوظة</p>
 </footer>
 
 <script>
-const search=document.getElementById('search');
-const city=document.getElementById('city');
-const places=[...document.querySelectorAll('.place')];
-
 function filterPlaces(){
-const q=search.value.trim().toLowerCase();
-const c=city.value;
-places.forEach(p=>{
-const matchText=p.innerText.toLowerCase().includes(q);
-const matchCity=!c||p.dataset.city===c;
-p.style.display=matchText&&matchCity?'block':'none';
+let city=document.getElementById("city").value;
+let search=document.getElementById("search").value.trim().toLowerCase();
+let places=document.querySelectorAll(".place");
+places.forEach(place=>{
+let matchesCity=city==="الكل"||place.dataset.city===city;
+let matchesSearch=place.innerText.toLowerCase().includes(search);
+place.style.display=matchesCity&&matchesSearch?"block":"none";
 });
 }
-search.addEventListener('input',filterPlaces);
-city.addEventListener('change',filterPlaces);
 </script>
+
 </body>
 </html>

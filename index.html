@@ -135,6 +135,30 @@ place.style.display=matchSearch&&matchCity?"block":"none";
 });
 }
 </script>
+<!-- تطوير وين نروح -->
+<script>
+(function () {
+  const app = document.querySelector("#wein-app");
+  if (!app) return;
 
+  app.dataset.version = "2.0";
+
+  const development = {
+    name: "وين نروح؟",
+    version: "2.0",
+    features: [
+      "تحسين البحث",
+      "تطوير المفضلة",
+      "مشاركة الأماكن",
+      "تحسين التنقل",
+      "تطوير عرض التفاصيل"
+    ]
+  };
+
+  window.WeinNrooh = development;
+
+  console.log("تم تحميل تطوير وين نروح");
+})();
+</script>
 </body>
 </html>

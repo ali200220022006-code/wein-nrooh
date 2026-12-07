@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وين نروح؟</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7f6;color:#18332e}
+header{background:#087f68;color:white;padding:28px 18px;border-radius:0 0 25px 25px}
+header h1{margin:0 0 10px;font-size:30px}
+header p{margin:0}
+main{padding:18px}
+input,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:12px;font-size:16px;background:white}
+h2{font-size:21px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.category{background:white;padding:17px;border-radius:15px;text-align:center;box-shadow:0 2px 8px #ddd}
+.category span{font-size:30px;display:block;margin-bottom:8px}
+.places{display:grid;gap:13px}
+.place{background:white;padding:17px;border-radius:15px;box-shadow:0 2px 8px #ddd}
+.place h3{margin:0 0 8px}
+.place p{color:#65756f}
+.place small{color:#087f68}
+footer{text-align:center;padding:25px;color:#65756f}
+</style>
+</head>
+<body>
+<header>
+<h1>📍 وين نروح؟</h1>
+<p>اكتشف أجمل الأماكن الترفيهية في العراق</p>
+</header>
+
+<main>
+<h2>وين تحب تروح اليوم؟</h2>
+<input id="search" placeholder="🔍 ابحث عن مكان أو محافظة...">
+
+<h2>الأقسام</h2>
+<div class="categories">
+<div class="category"><span>🌳</span>الحدائق</div>
+<div class="category"><span>🏞️</span>الشلالات</div>
+<div class="category"><span>🎡</span>المتنزهات</div>
+<div class="category"><span>🍽️</span>المطاعم</div>
+<div class="category"><span>🏕️</span>الرحلات</div>
+<div class="category"><span>🌊</span>الأنهار والبحيرات</div>
+</div>
+
+<h2>أماكن مقترحة في العراق 🇮🇶</h2>
+<select id="city">
+<option value="">كل المحافظات</option>
+<option>بغداد</option>
+<option>أربيل</option>
+<option>البصرة</option>
+<option>دهوك</option>
+<option>السليمانية</option>
+<option>ذي قار</option>
+</select>
+
+<div class="places" id="places">
+<div class="place" data-city="بغداد">
+<h3>🌳 متنزه الزوراء</h3>
+<p>بغداد - مكان للتنزه والاستمتاع بالطبيعة</p>
+<small>بغداد</small>
+</div>
+<div class="place" data-city="أربيل">
+<h3>🏞️ شلال كلي علي بك</h3>
+<p>أربيل - طبيعة وشلالات جميلة</p>
+<small>أربيل</small>
+</div>
+<div class="place" data-city="ذي قار">
+<h3>🌊 أهوار العراق</h3>
+<p>ذي قار - طبيعة ومياه ومناظر مميزة</p>
+<small>ذي قار</small>
+</div>
+<div class="place" data-city="البصرة">
+<h3>🌴 شط العرب</h3>
+<p>البصرة - مناظر النهر والكورنيش</p>
+<small>البصرة</small>
+</div>
+</div>
+</main>
+
+<footer>
+وين نروح؟ ❤️ دليلك السياحي في العراق
+</footer>
+
+<script>
+const search=document.getElementById('search');
+const city=document.getElementById('city');
+const places=[...document.querySelectorAll('.place')];
+
+function filterPlaces(){
+const q=search.value.trim().toLowerCase();
+const c=city.value;
+places.forEach(p=>{
+const matchText=p.innerText.toLowerCase().includes(q);
+const matchCity=!c||p.dataset.city===c;
+p.style.display=matchText&&matchCity?'block':'none';
+});
+}
+search.addEventListener('input',filterPlaces);
+city.addEventListener('change',filterPlaces);
+</script>
+</body>
+</html>
